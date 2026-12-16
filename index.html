@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYMULACJA SPŁYWU WÓD OPADOWYCH - TEREN OPRACOWANIA - STAN ISTNIEJĄCY</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #D8C2F6; /* Dopasowane do jasnego tła Twojego kadru */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* Zachowuje pełne 16:9 bez ucinania kadru w pionie i poziomie */
+      background-color: #FFFFDC;
+    }
+  </style>
+</head>
+<body>
+  <video id="simVideo" src="WATER_FLOW_ZAKRES_TEREN_OPRACOWANIA_STAN_AKTUALNY.mp4" autoplay loop muted playsinline preload="auto"></video>
+
+  <script>
+    const vid = document.getElementById("simVideo");
+    if (vid) {
+      vid.addEventListener("ended", () => {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
